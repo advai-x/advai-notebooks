@@ -67,14 +67,14 @@ Dataset: [widebluesky/wbs-llm-ppo-demo](https://huggingface.co/datasets/wideblue
 Fixed verified revision: [`5b621b1b02f8f097a2036c0aa0f915e4df5b8e31`](https://huggingface.co/datasets/widebluesky/wbs-llm-ppo-demo/tree/5b621b1b02f8f097a2036c0aa0f915e4df5b8e31) (`demo-v1`).
 The `ppo` configuration contains train 4, validation 2 and test 2 records.
 Source bytes and the canonical training-data fingerprint match the saved training run.
-The private Hub dataset was reloaded and compared record by record before association.
+The Hub dataset was reloaded and compared record by record before association.
 
 ```python
 from datasets import load_dataset
 
 data = load_dataset(
     "widebluesky/wbs-llm-ppo-demo", "ppo",
-    revision="5b621b1b02f8f097a2036c0aa0f915e4df5b8e31", token=True,
+    revision="5b621b1b02f8f097a2036c0aa0f915e4df5b8e31",
 )
 ```
 
@@ -122,7 +122,8 @@ tokenizer = AutoTokenizer.from_pretrained(repo_id, revision="demo-v1")
 
 Render the exported chat template with an assistant generation prompt for native
 chat inference. Pin the model publication commit SHA for reproducible deployment.
-Private repository access uses your existing Hugging Face login.
+As of 2026-10-26, this model and its associated Dataset are public and need no login.
+Private or gated copies require your existing Hugging Face login.
 The full actor does not need the initial SFT repository at inference time.
 
 ## Provenance and verification
@@ -147,3 +148,11 @@ logs and credentials are excluded.
 Both its weight and bias changed during training. The project PPO facade loads it;
 native causal-LM inference uses only the actor. This inference package alone is
 not a resumable training checkpoint.
+
+## Dataset browsing and immutable training versions
+
+The associated Dataset provides a Hub-managed Parquet view on `refs/convert/parquet`
+for browsing and queries. This is separate from the original JSONL training inputs;
+continue using the verified data commit above for reproducible training. Converter
+notifications do not require model retraining. Card maintenance does not change
+model weights, training-data fingerprints or the original `demo-v1` tags.

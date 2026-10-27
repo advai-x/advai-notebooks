@@ -108,10 +108,20 @@ from datasets import load_dataset
 
 data = load_dataset(
     "widebluesky/wbs-decision-demo", "triage",
-    revision="ccdf91daf6b2810dbf63eda37e69dd2ab3af8f6c", token=True,
+    revision="ccdf91daf6b2810dbf63eda37e69dd2ab3af8f6c",
 )
 ```
 
-Access uses the existing Hugging Face login; both model and dataset repositories are private.
+As of 2026-10-26, this model and its associated Dataset are public; no login is
+required. Private or gated copies require appropriate authentication. Visibility
+is independent of the pinned model and data revisions.
 Original project-native data files are available under `source/` in the dataset repository.
 Canonical dataset fingerprint: `2ed63814602e43b30c66678574f4808d06b3fd01e829eab4c06f039d16be4c11`.
+
+## Dataset browsing and immutable training versions
+
+The associated Dataset provides a Hub-managed Parquet view on `refs/convert/parquet`
+for browsing and queries. This is separate from the original JSONL training inputs;
+continue using the verified data commit above for reproducible training. Converter
+notifications do not require model retraining. Card maintenance does not change
+model weights, training-data fingerprints or the original `demo-v1` tags.

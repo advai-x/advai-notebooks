@@ -2,9 +2,11 @@
 
 [English](datasets.md) | 简体中文
 
-> 本页记录既有 demo 发布与验证历史，不表示已重新检查当前 Hub 的可见性、分支或标签状态。
+> 2026-10-26 已核对七组现用模型/Dataset 均公开，Dataset 的原 `demo-v1` SHA 保持不变。
+> 历史共享检索 Dataset 当前凭据下返回 HTTP 404，无法核验其可用性；访问策略独立于数据版本。
+> 详情见 [卡片维护记录](releases/20261026-hub-card-maintenance.json)。
 
-目前已发布的七个模型分别对应七份私有 Hugging Face Dataset，模型卡与数据卡均使用英文。
+目前已发布的七个模型分别对应七份 Hugging Face Dataset，模型卡与数据卡均使用英文。
 Embedding 与 Ranker 的 Dataset 仓库、训练样本和版本分别维护。
 两份包各自包含完整的评估基准副本，加载时不依赖另一个 Dataset；当前 demo 基准内容相同。
 
@@ -51,13 +53,14 @@ from datasets import load_dataset
 
 data = load_dataset(
     "widebluesky/wbs-llm-instruct-demo", "instruct",
-    revision="21213b40998690495308dac1dae09d669846579b", token=True,
+    revision="21213b40998690495308dac1dae09d669846579b",
 )
 print(data)
 ```
 
-`token=True` 使用已有 Hugging Face 登录，不应在代码中写入 Token。全部仓库保持私有。
-已检查从 Hub 固定 SHA 直接调用 `load_dataset`，不仅是从本地文件重载。
+截至 2026-10-26，七份现用 demo Dataset 均公开，读取不需要登录。
+私有或 gated 副本按权限使用已有登录，必要时传 `token=True`，不在代码中写入 Token。
+此前加载验证直接使用 Hub 固定 SHA；主分支后续只更新文档时，不移动 `demo-v1`。
 
 每份 Dataset 在 `source/` 保留原始文件；`data/` 为按 split 导出的 JSONL 视图。
 需要使用现有项目训练器时，下载 Dataset snapshot，将任务配置的数据路径指向 `source/` 原文件：
@@ -77,7 +80,24 @@ Ranker 有 5 个配置：`queries`、`corpus`、`qrels`、`ranker_training`（�
 Decision 的 `triage` 保留独立 calibration split；Base/Instruct 为各自 train/validation/test。
 PPO/GRPO 各只有一个默认配置，分别包含 train 4 / validation 2 / test 2；reference 仅用于奖励和评估。
 
+## 自动 Parquet 视图
+
+Hugging Face 在独立的 `refs/convert/parquet` 分支提供网页浏览和查询视图。
+parquet-converter 的讨论是转换成功通知，不要求合并文件或更换训练格式。
+项目训练器继续读取原始 `source/` 文件，上面的 `load_dataset` 示例继续固定 JSONL 数据版本。
+
+七份现用 Dataset 均有转换分支。直接读取 Parquet 时，应另外固定转换分支解析后的提交，
+明确 config/split，并逐字段、逐条、按顺序与训练版本核对。动态转换分支不能代替训练数据 SHA。
+JSONL 与 Parquet 编码不同，文件哈希本来就不同；各自保留文件哈希，通过解码记录验证一致性。
+未来大数据集可以另行验证并发布原生 Parquet；当前小型 demo 无需迁移。
+
+卡片维护保留数据文件、原标签、训练指纹和模型权重，历史 manifest 和发布凭据不改写。
+后续数据卡应注明访问状态检查日期、按需认证、固定训练提交，并区分 Hub 视图与训练源数据。
+参考 [Hugging Face Parquet 文档](https://huggingface.co/docs/dataset-viewer/parquet)。
+
 ## 验证范围
+
+- 2026-10-26：匿名读取七份公开 Dataset 的 14 个配置、34 个 split，JSONL 与 Parquet 的记录、字段及顺序完全一致；转换提交和训练提交分别记录。
 
 - 数据格式、唯一 ID、分组和重复内容跨 split 检查、引用及正负标签规则。
 - 数据指纹与产生已发布模型权重的训练记录匹配。
@@ -94,11 +114,13 @@ PPO/GRPO 各只有一个默认配置，分别包含 train 4 / validation 2 / tes
 
 ## 共享检索 Dataset 的迁移
 
-原 `widebluesky/wbs-retrieval-demo` 保留为历史组合数据集，原 `demo-v1` 固定提交为
-`c75ca4e872c63c4683b266a4924a493968a1111f`。当前 Embedding/Ranker 模型主分支仅关联各自的 Dataset。
-旧数据和模型 `demo-v1` 标签保持原提交，便于复现历史发布。以后两份任务 Dataset 可以分别调整、发布。
+原 `widebluesky/wbs-retrieval-demo` 是历史组合数据集，记录的 `demo-v1` 提交为
+`c75ca4e872c63c4683b266a4924a493968a1111f`。2026-10-26 当前凭据下 Hub 返回 HTTP 404，
+无法区分仓库被删除或访问受限，也无法重新核验原标签与文件。当前 Embedding/Ranker
+模型主分支仅关联各自的 Dataset；七份现用 Dataset/模型的原标签保持不变，后续可独立演进。
 本次迁移仅拆分 Dataset 包和更新模型卡关联，已发布模型权重保持一致。
 
-PPO/GRPO 的模型和独立 Dataset 均已发布为私有 `demo-v1`，并已验证 Hub 下载后的文件哈希、推理输出和测试报告。
+PPO/GRPO 最初以私有 `demo-v1` 发布，历史检查包含 Hub 下载后的文件哈希、推理输出和测试报告。
+截至 2026-10-26 这两组模型/Dataset 均公开；历史记录中的私有状态描述当时发布，予以保留。
 固定模型/数据 SHA 及验证记录见 [RL demo 发布记录](releases/20261008-rl-demo-v1.json)。
 两份模型的测试 exact match 和 mean reward 均为 0.0，仅用于验证完整工程链路。

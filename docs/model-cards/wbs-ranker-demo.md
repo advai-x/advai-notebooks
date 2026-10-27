@@ -110,11 +110,13 @@ from datasets import load_dataset
 
 data = load_dataset(
     "widebluesky/wbs-ranker-demo", "ranker_training",
-    revision="356d77b9736aa8185480751a9e849d60cfebb6e5", token=True,
+    revision="356d77b9736aa8185480751a9e849d60cfebb6e5",
 )
 ```
 
-Access uses the existing Hugging Face login; both model and dataset repositories are private.
+As of 2026-10-26, this model and its associated Dataset are public; no login is
+required. Private or gated copies require appropriate authentication. Visibility
+is independent of the pinned model and data revisions.
 Original project-native data files are available under `source/` in the dataset repository.
 Canonical benchmark fingerprint: `f96589e88e79ce684f3c8733ae1a3c98a8f028459f6e82e3477efeb2867b2a19`.
 Training sample fingerprint: `4559aec5e94271f5af8da60eaacf855a3b3033c7130272f0a68709cbf78653fc`.
@@ -122,3 +124,11 @@ Training sample fingerprint: `4559aec5e94271f5af8da60eaacf855a3b3033c7130272f0a6
 This association supersedes the former shared retrieval dataset association.
 The original `widebluesky/wbs-retrieval-demo` dataset and its pinned `demo-v1` revision
 remain available for historical reproducibility.
+
+## Dataset browsing and immutable training versions
+
+The associated Dataset provides a Hub-managed Parquet view on `refs/convert/parquet`
+for browsing and queries. This is separate from the original JSONL training inputs;
+continue using the verified data commit above for reproducible training. Converter
+notifications do not require model retraining. Card maintenance does not change
+model weights, training-data fingerprints or the original `demo-v1` tags.

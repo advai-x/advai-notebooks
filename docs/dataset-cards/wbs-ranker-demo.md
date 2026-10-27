@@ -49,7 +49,7 @@ configs:
 
 ## Independent task dataset v1
 
-This private dataset packages the synthetic English fixtures used by the trained
+This dataset packages the synthetic English fixtures used by the trained
 ranker demo model. It includes its own training records and a self-contained copy
 of the corpus, queries and relevance judgments needed for evaluation.
 Loading and training do not require another dataset repository or model task.
@@ -91,15 +91,40 @@ Embedding contrastive samples are excluded. These candidate lists are fixtures, 
 ```python
 from datasets import load_dataset
 
-samples = load_dataset("widebluesky/wbs-ranker-demo", "ranker_training", revision="demo-v1", token=True)
-queries = load_dataset("widebluesky/wbs-ranker-demo", "queries", revision="demo-v1", token=True)
+samples = load_dataset(
+    "widebluesky/wbs-ranker-demo", "ranker_training",
+    revision="356d77b9736aa8185480751a9e849d60cfebb6e5",
+)
+queries = load_dataset(
+    "widebluesky/wbs-ranker-demo", "queries",
+    revision="356d77b9736aa8185480751a9e849d60cfebb6e5",
+)
 ```
 
-Use an existing Hugging Face login; do not embed credentials. Pin the dataset commit
-SHA for reproducibility. For project-native training, download a dataset snapshot and
+As of 2026-10-26, this Dataset is public and can be read without a Hugging Face login.
+For private or gated copies, use your existing login (`token=True` if needed); never
+embed credentials in code. Access policy can change independently of data revisions.
+For project-native training, download a dataset snapshot and
 point task configuration paths at `source/corpus.jsonl`, `source/queries.jsonl`,
 `source/qrels.jsonl` and `source/ranker_samples.json`.
 Also set `data.candidates` to `source/candidates.json`.
+
+## Versions and automatic Parquet view
+
+Training examples above pin the original `demo-v1` data commit `356d77b9736aa8185480751a9e849d60cfebb6e5`.
+Documentation on `main` may evolve without changing that tag, source files, splits,
+training fingerprints or corresponding model weights.
+
+Hugging Face automatically maintains a [Parquet browsing/query view](https://huggingface.co/datasets/widebluesky/wbs-ranker-demo/tree/refs%2Fconvert%2Fparquet)
+on `refs/convert/parquet`. Its converter discussion is a success notification;
+no merge, format migration or retraining is required. Keep using the pinned JSONL
+Dataset configurations, or `source/` files for project-native training.
+
+The conversion ref is maintained by the Hub and can change. If reading its Parquet
+files directly, pin that ref's resolved commit separately and verify the config,
+split and record contents against the training revision. JSONL and Parquet file
+hashes differ by encoding; compare decoded records rather than expecting equal bytes.
+See the [official Parquet documentation](https://huggingface.co/docs/dataset-viewer/parquet).
 
 ## Trained model and provenance
 
@@ -119,7 +144,9 @@ No weights, optimizer state, logs, credentials or machine-specific paths are inc
 ## Migration
 
 This task dataset supersedes the shared repository for this model's active association.
-The original shared dataset remains available at its historical revision:
+The original shared dataset was recorded at the following historical revision.
+On 2026-10-26 its Hub repository returned HTTP 404 with current credentials;
+current availability could not be verified:
 [widebluesky/wbs-retrieval-demo](https://huggingface.co/datasets/widebluesky/wbs-retrieval-demo/tree/c75ca4e872c63c4683b266a4924a493968a1111f).
 The same small benchmark records are intentionally copied into each task dataset;
 training records and dataset versioning are maintained independently.

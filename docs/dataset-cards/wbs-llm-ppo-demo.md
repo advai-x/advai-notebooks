@@ -46,13 +46,35 @@ run, reward configuration, and initial SFT model provenance.
 ```python
 from datasets import load_dataset
 
-data = load_dataset("widebluesky/wbs-llm-ppo-demo", "ppo", revision="demo-v1", token=True)
+data = load_dataset(
+    "widebluesky/wbs-llm-ppo-demo", "ppo",
+    revision="5b621b1b02f8f097a2036c0aa0f915e4df5b8e31",
+)
 ```
 
-Pin the dataset commit SHA for reproducibility. The repository is private; `token=True`
-uses your existing Hugging Face login. Validation uses Datasets 4.8.5.
+As of 2026-10-26, this Dataset is public and can be read without a Hugging Face login.
+For private or gated copies, use your existing login (`token=True` if needed); never
+embed credentials in code. Access policy can change independently of data revisions.
+Recorded validation uses Datasets 4.8.5.
 For this project's training CLI, download the dataset snapshot and set
 `data.samples` to `source/ppo.jsonl`.
+
+## Versions and automatic Parquet view
+
+Training examples above pin the original `demo-v1` data commit `5b621b1b02f8f097a2036c0aa0f915e4df5b8e31`.
+Documentation on `main` may evolve without changing that tag, source files, splits,
+training fingerprints or corresponding model weights.
+
+Hugging Face automatically maintains a [Parquet browsing/query view](https://huggingface.co/datasets/widebluesky/wbs-llm-ppo-demo/tree/refs%2Fconvert%2Fparquet)
+on `refs/convert/parquet`. Its converter discussion is a success notification;
+no merge, format migration or retraining is required. Keep using the pinned JSONL
+Dataset configurations, or `source/` files for project-native training.
+
+The conversion ref is maintained by the Hub and can change. If reading its Parquet
+files directly, pin that ref's resolved commit separately and verify the config,
+split and record contents against the training revision. JSONL and Parquet file
+hashes differ by encoding; compare decoded records rather than expecting equal bytes.
+See the [official Parquet documentation](https://huggingface.co/docs/dataset-viewer/parquet).
 
 ## Training association and limitations
 

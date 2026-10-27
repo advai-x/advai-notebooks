@@ -164,7 +164,7 @@ python -m advai_notebooks.llm.instruct publish \
   --repo-id your-org/your-llm-instruct --dry-run
 ```
 
-Recorded Base/Instruct/PPO/GRPO private demos have independent Datasets and English
+Recorded Base/Instruct/PPO/GRPO demos have independent Datasets and English
 cards with pinned data revisions. PPO/GRPO release verification reloaded local
 packages and pinned Hub snapshots, comparing hashes, native/facade/CLI inference
 and test reports. PPO includes `value_head.safetensors` for facade loading; native
@@ -202,3 +202,19 @@ See [STT](stt.md) and [TTS](tts.md) for scopes and third-party licensing require
 [VAD](vad.md) also supports explicit inference-only publication. Native exports
 contain `silero_vad.jit`, calibrated postprocessing metadata and the upstream MIT
 license; raw recordings, chunk manifests and training state remain excluded.
+
+## Dataset cards and Hub conversion notices
+
+The seven active demo model/Dataset pairs were public when checked on 2026-10-26.
+Do not infer present access from a historical release receipt or a publication default.
+For future cards, describe checked access with a date, omit mandatory login for
+public data, and require authentication only for private/gated copies.
+
+Keep Dataset loading examples pinned to the verified training-data SHA. Document
+`refs/convert/parquet` as a Hub-managed browsing/query view, not a new training stage.
+A conversion-success notification requires no merge, republishing or retraining.
+For a card-only correction, update only the main-branch README (and its README hash
+in a model publication manifest), preserving configs, data/weights and original tags.
+Verify all other file identities after upload. Do not turn repositories public or
+recreate an unavailable historical repository as part of card maintenance.
+See [Dataset versions and Parquet views](datasets.md).

@@ -67,14 +67,14 @@ Dataset: [widebluesky/wbs-llm-grpo-demo](https://huggingface.co/datasets/wideblu
 Fixed verified revision: [`3246400626f9c419fd1eaa4b36a1594b53089be2`](https://huggingface.co/datasets/widebluesky/wbs-llm-grpo-demo/tree/3246400626f9c419fd1eaa4b36a1594b53089be2) (`demo-v1`).
 The `grpo` configuration contains train 4, validation 2 and test 2 records.
 Source bytes and the canonical training-data fingerprint match the saved training run.
-The private Hub dataset was reloaded and compared record by record before association.
+The Hub dataset was reloaded and compared record by record before association.
 
 ```python
 from datasets import load_dataset
 
 data = load_dataset(
     "widebluesky/wbs-llm-grpo-demo", "grpo",
-    revision="3246400626f9c419fd1eaa4b36a1594b53089be2", token=True,
+    revision="3246400626f9c419fd1eaa4b36a1594b53089be2",
 )
 ```
 
@@ -122,7 +122,8 @@ tokenizer = AutoTokenizer.from_pretrained(repo_id, revision="demo-v1")
 
 Render the exported chat template with an assistant generation prompt for native
 chat inference. Pin the model publication commit SHA for reproducible deployment.
-Private repository access uses your existing Hugging Face login.
+As of 2026-10-26, this model and its associated Dataset are public and need no login.
+Private or gated copies require your existing Hugging Face login.
 The full actor does not need the initial SFT repository at inference time.
 
 ## Provenance and verification
@@ -142,3 +143,11 @@ Inference weights, architecture and generation configuration, tokenizer, chat
 template, facade metadata, this English card, and a SHA256 manifest are included.
 Raw data, frozen reference checkpoints, optimizer/RNG state, training checkpoints,
 logs and credentials are excluded.
+
+## Dataset browsing and immutable training versions
+
+The associated Dataset provides a Hub-managed Parquet view on `refs/convert/parquet`
+for browsing and queries. This is separate from the original JSONL training inputs;
+continue using the verified data commit above for reproducible training. Converter
+notifications do not require model retraining. Card maintenance does not change
+model weights, training-data fingerprints or the original `demo-v1` tags.

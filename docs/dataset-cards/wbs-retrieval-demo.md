@@ -57,9 +57,12 @@ The active demo model associations now use independent task datasets:
 - [Embedding dataset](https://huggingface.co/datasets/widebluesky/wbs-embedding-demo).
 - [Ranker dataset](https://huggingface.co/datasets/widebluesky/wbs-ranker-demo).
 
-This combined dataset is retained for historical reproducibility. Its original
-`demo-v1` tag still pins `c75ca4e872c63c4683b266a4924a493968a1111f`.
-The training records and benchmark files remain available at that revision.
+This card records a historical combined release at commit
+`c75ca4e872c63c4683b266a4924a493968a1111f`. On 2026-10-26 the Hub repository
+returned HTTP 404 with the current credentials; its availability and tag could not
+be verified. This does not distinguish deletion from restricted access. Use the
+independent task Datasets above for current loading; the historical example below
+requires access to the original repository. Do not recreate or repoint old tags.
 
 ## Demo dataset v1
 
@@ -105,12 +108,16 @@ of a trained retriever. Repeated templates and vocabulary make this a smoke fixt
 ```python
 from datasets import load_dataset
 
-dataset = load_dataset("widebluesky/wbs-retrieval-demo", "queries", revision="demo-v1", token=True)
+dataset = load_dataset(
+    "widebluesky/wbs-retrieval-demo", "queries",
+    revision="c75ca4e872c63c4683b266a4924a493968a1111f",
+)
 print(dataset)
 ```
 
-These repositories are private. Use your existing Hugging Face login for access;
-do not embed credentials in code or dataset files. Pin the dataset commit SHA for reproducibility.
+This historical loading example was not revalidated because the repository returned
+HTTP 404 on 2026-10-26. If access is restored, authenticate when required and retain
+the recorded commit SHA. Never embed credentials in code or dataset files.
 
 For project-native file loading, download the dataset snapshot and point configuration
 paths at its original `source/` files. The derived subsets are additional loading views.

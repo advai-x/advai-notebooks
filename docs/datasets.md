@@ -2,12 +2,15 @@
 
 English | [简体中文](datasets.zh-CN.md)
 
-The recorded seven model releases each have a corresponding private Hugging Face
+The recorded seven model releases each have a corresponding Hugging Face
 Dataset with English model/data cards. Embedding and Ranker maintain separate
 Dataset repositories, training samples and versions. Each includes a complete
 evaluation benchmark copy and loads independently; the current demo benchmarks
-have identical content. This page describes recorded releases, not a fresh audit
-of current Hub repository visibility or branch contents.
+have identical content. On 2026-10-26, all seven active model/Dataset pairs were
+verified public, with their original Dataset `demo-v1` SHAs intact. The historical
+shared retrieval Dataset returned HTTP 404 with current credentials; availability
+could not be verified. Access policy is independent of data revisions. See the
+[card-maintenance record](releases/20261026-hub-card-maintenance.json).
 
 | Model | Dataset | Training configuration |
 | --- | --- | --- |
@@ -55,14 +58,15 @@ from datasets import load_dataset
 
 data = load_dataset(
     "widebluesky/wbs-llm-instruct-demo", "instruct",
-    revision="21213b40998690495308dac1dae09d669846579b", token=True,
+    revision="21213b40998690495308dac1dae09d669846579b",
 )
 print(data)
 ```
 
-`token=True` uses an existing HF login; never embed tokens in code. Access to
-private repositories is required. Recorded validation used `load_dataset` directly
-against pinned Hub SHAs, not just local files.
+The active demo Datasets are public as of 2026-10-26; a login is not required.
+For private or gated copies, use your existing HF login (`token=True` if needed);
+never embed tokens in code. Recorded loader validation used pinned Hub SHAs, not
+just local files. Documentation-only updates on `main` do not move `demo-v1`.
 
 Each Dataset retains original files in `source/`; `data/` holds split-specific JSONL
 views. To use the project trainers, download the Dataset snapshot and point task
@@ -82,7 +86,31 @@ live in separate benchmark configurations. Decision `triage` retains an independ
 calibration split. Base/Instruct have train/validation/test. PPO/GRPO each have one
 default config with 4 train/2 validation/2 test rows; references serve rewards/evaluation only.
 
+## Automatic Parquet views
+
+Hugging Face maintains `refs/convert/parquet` separately from `main` for dataset
+browsing and queries. A parquet-converter discussion is a successful conversion
+notice, not a request to merge files or change the training format. Current project
+trainers continue reading the original `source/` files; the loading example above
+continues reading the pinned JSONL configurations.
+
+All seven active Datasets have a conversion ref. For direct Parquet consumption,
+resolve and pin its commit separately, select the intended config/split, and verify
+its decoded records against the training revision. A moving conversion ref is not
+a substitute for the immutable training-data SHA. File hashes differ between JSONL
+and Parquet; compare rows/fields and order, while retaining each format's own hashes.
+Future large releases may publish native Parquet after separate validation; these
+small demos do not require a format migration.
+
+Card maintenance preserves data files, original tags, training fingerprints and
+model weights. Keep historical manifests/release receipts immutable. For future
+cards, state checked visibility with a date, keep authentication conditional, pin
+training revisions and distinguish the Hub-managed view from canonical inputs.
+See [Hugging Face Parquet documentation](https://huggingface.co/docs/dataset-viewer/parquet).
+
 ## Recorded validation scope
+
+- On 2026-10-26, all seven public Datasets (14 configurations, 34 splits) were read anonymously and their JSONL/Parquet records, fields and order matched exactly. Conversion commits are recorded separately from immutable training versions.
 
 - Formats, unique IDs, group/content boundaries, references and positive/negative label rules.
 - Dataset fingerprints matching the training records that produced released weights.
@@ -100,14 +128,16 @@ do not reuse their claims for other training corpora.
 
 ## Migration from the shared retrieval Dataset
 
-The historical combined `widebluesky/wbs-retrieval-demo` Dataset retains its
-recorded `demo-v1` commit `c75ca4e872c63c4683b266a4924a493968a1111f`.
+The historical combined `widebluesky/wbs-retrieval-demo` Dataset was recorded at
+`demo-v1` commit `c75ca4e872c63c4683b266a4924a493968a1111f`. On 2026-10-26 the Hub
+returned HTTP 404 with current credentials. This does not distinguish deletion
+from restricted access; the old tag and files cannot currently be verified.
 The migrated Embedding/Ranker model-main cards link only their individual Datasets.
-Old Dataset/model tags preserve historical reproducibility; future task Datasets
+The seven active Dataset/model tags remain unchanged; future task Datasets
 can evolve independently. Migration split Dataset packages and updated card links
 without changing model weights.
 
-The [RL release record](releases/20261008-rl-demo-v1.json) lists private PPO/GRPO
+The [RL release record](releases/20261008-rl-demo-v1.json) records the originally private PPO/GRPO
 `demo-v1` model/Dataset SHAs and Hub-download hash, inference and test-report checks.
 Both models have test exact match and mean reward of 0.0; they demonstrate an
 end-to-end engineering workflow only.

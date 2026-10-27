@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-26",
+  "status": "published_and_verified",
+  "scope": "English dataset/model cards and bilingual access/version/Parquet documentation; no training or data format migration.",
+  "active_dataset_count": 7,
+  "active_model_count": 7,
+  "configuration_count": 14,
+  "split_count": 34,
+  "verification": "Pinned original JSONL versus pinned Hub Parquet, read anonymously and compared field by field in row order. Card frontmatter and configs unchanged. Other Hub file identities checked using Git blob IDs, byte sizes and LFS SHA256; model manifests update only the README entry.",
+  "preserved": [
+    "Repository visibility",
+    "Original model and Dataset demo-v1 tags",
+    "Source files and JSONL data",
+    "Dataset provenance manifests and training fingerprints",
+    "Model weights and non-card inference files",
+    "Historical release records"
+  ],
+  "repositories": [
+    {
+      "repo_id": "widebluesky/wbs-decision-demo",
+      "model_and_dataset_public": true,
+      "training_dataset_revision": "ccdf91daf6b2810dbf63eda37e69dd2ab3af8f6c",
+      "parquet_revision": "1f46ad4d64f1a8f99b6cccbb47ae48b36f4edecb",
+      "anonymous_jsonl_and_parquet_access_verified": true,
+      "decoded_records_fields_and_order_equal": true,
+      "configurations": {
+        "triage": {
+          "train": 12,
+          "validation": 4,
+          "calibration": 10,
+          "test": 4
+        }
+      },
+      "dataset_card_update": {
+        "before_revision": "ccdf91daf6b2810dbf63eda37e69dd2ab3af8f6c",
+        "revision": "41b8d916d2f496bf3253ba056287303b30bf5bd5",
+        "commit_url": "https://huggingface.co/datasets/widebluesky/wbs-decision-demo/commit/41b8d916d2f496bf3253ba056287303b30bf5bd5",
+        "changed_files": [
+          "README.md"
+        ],
+        "original_demo_v1": "ccdf91daf6b2810dbf63eda37e69dd2ab3af8f6c",
+        "original_tag_unchanged": true,
+        "other_file_identities_unchanged": true,
+        "download_matches_local": true
+      },
+      "model_card_update": {
+        "before_revision": "50ddb623da750677714b6223e8bd00bbbcad3485",
+        "revision": "8619a824f2c22f2e911e80672c96c65f0a365fd7",
+        "commit_url": "https://huggingface.co/widebluesky/wbs-decision-demo/commit/8619a824f2c22f2e911e80672c96c65f0a365fd7",
+        "changed_files": [
+          "README.md",
+          "publish_manifest.json"
+        ],
+        "original_demo_v1": "53485386b3dd7ef3eea9456801add0f77dc55f6a",
+        "original_tag_unchanged": true,
+        "other_file_identities_unchanged": true,
+        "download_matches_local": true
+      }
+    },
+    {
+      "repo_id": "widebluesky/wbs-embedding-demo",
+      "model_and_dataset_public": true,
+      "training_dataset_revision": "d5d422450670f840377c9f8bb3b11b7919cdadfa",
+      "parquet_revision": "938e7bd3d963a061d1a33247d8400d70aa951e15",
+      "anonymous_jsonl_and_parquet_access_verified": true,
+      "decoded_records_fields_and_order_equal": true,
+      "configurations": {
+        "queries": {
+          "train": 12,
+          "validation": 3,
+          "test": 3
+        },
+        "corpus": {
+          "corpus": 12
+        },
+        "qrels": {
+          "train": 144,
+          "validation": 36,
+          "test": 36
+        },
+        "embedding_training": {
+          "train": 24
+        }
+      },
+      "dataset_card_update": {
+        "before_revision": "d5d422450670f840377c9f8bb3b11b7919cdadfa",
+        "revision": "4ee5a98b3054d3b508d96688d31233f15ab096cf",
+        "commit_url": "https://huggingface.co/datasets/widebluesky/wbs-embedding-demo/commit/4ee5a98b3054d3b508d96688d31233f15ab096cf",
+        "changed_files": [
+          "README.md"
+        ],
+        "original_demo_v1": "d5d422450670f840377c9f8bb3b11b7919cdadfa",
+        "original_tag_unchanged": true,
+        "other_file_identities_unchanged": true,
+        "download_matches_local": true
+      },
+      "model_card_update": {
+        "before_revision": "b44712d0ce22b52341d5e3fa7c6f90caaea603fc",
+        "revision": "2de6d65aec56bc084e1ee618e6f263a5a6e0b41f",
+        "commit_url": "https://huggingface.co/widebluesky/wbs-embedding-demo/commit/2de6d65aec56bc084e1ee618e6f263a5a6e0b41f",
+        "changed_files": [
+          "README.md",
+          "publish_manifest.json"
+        ],
+        "original_demo_v1": "9528d613717ae2dd76ed2279e23aafe79adc18d0",
+        "original_tag_unchanged": true,
+        "other_file_identities_unchanged": true,
+        "download_matches_local": true
+      }
+    },
+    {
+      "repo_id": "widebluesky/wbs-llm-base-demo",
+      "model_and_dataset_public": true,
+      "training_dataset_revision": "de84c42b70656ff5875602b1abf829c8b2c962f9",
+      "parquet_revision": "1fa4961c77834e94bd1e004da430ce84aad40931",
+      "anonymous_jsonl_and_parquet_access_verified": true,
+      "decoded_records_fields_and_order_equal": true,
+      "configurations": {
+        "base": {
+          "train": 8,
+          "validation": 2,
+          "test": 2
+        }
+      },
+      "dataset_card_update": {
+        "before_revision": "de84c42b70656ff5875602b1abf829c8b2c962f9",
+        "revision": "feae666206297feb66892db493e39fbcf43b02a4",
+        "commit_url": "https://huggingface.co/datasets/widebluesky/wbs-llm-base-demo/commit/feae666206297feb66892db493e39fbcf43b02a4",
+        "changed_files": [
+          "README.md"
+        ],
+        "original_demo_v1": "de84c42b70656ff5875602b1abf829c8b2c962f9",
+        "original_tag_unchanged": true,
+        "other_file_identities_unchanged": true,
+        "download_matches_local": true
+      },
+      "model_card_update": {
+        "before_revision": "ca6d260f47c2006d12eb4523d3e9d28d217e208f",
+        "revision": "387e5980db4e2308cfd1da028083272be33014c4",
+        "commit_url": "https://huggingface.co/widebluesky/wbs-llm-base-demo/commit/387e5980db4e2308cfd1da028083272be33014c4",
+        "changed_files": [
+          "README.md",
+          "publish_manifest.json"
+        ],
+        "original_demo_v1": "feb757e6e138abaa589f1af23b68460dd432b350",
+        "original_tag_unchanged": true,
+        "other_file_identities_unchanged": true,
+        "download_matches_local": true
+      }
+    },
+    {
+      "repo_id": "widebluesky/wbs-llm-grpo-demo",
+      "model_and_dataset_public": true,
+      "training_dataset_revision": "3246400626f9c419fd1eaa4b36a1594b53089be2",
+      "parquet_revision": "9caf2d059329883e0830bfa75d7643e4b5ac3491",
+      "anonymous_jsonl_and_parquet_access_verified": true,
+      "decoded_records_fields_and_order_equal": true,
+      "configurations": {
+        "grpo": {
+          "train": 4,
+          "validation": 2,
+          "test": 2
+        }
+      },
+      "dataset_card_update": {
+        "before_revision": "3246400626f9c419fd1eaa4b36a1594b53089be2",
+        "revision": "ad139380dc2cf059ff537204050d8859b5dbf490",
+        "commit_url": "https://huggingface.co/datasets/widebluesky/wbs-llm-grpo-demo/commit/ad139380dc2cf059ff537204050d8859b5dbf490",
+        "changed_files": [
+          "README.md"
+        ],
+        "original_demo_v1": "3246400626f9c419fd1eaa4b36a1594b53089be2",
+        "original_tag_unchanged": true,
+        "other_file_identities_unchanged": true,
+        "download_matches_local": true
+      },
+      "model_card_update": {
+        "before_revision": "fdbe74d2c76db0a7c43d432af70a5839e87442e7",
+        "revision": "c5fe38def55054c6930fe026b73b6032ee855215",
+        "commit_url": "https://huggingface.co/widebluesky/wbs-llm-grpo-demo/commit/c5fe38def55054c6930fe026b73b6032ee855215",
+        "changed_files": [
+          "README.md",
+          "publish_manifest.json"
+        ],
+        "original_demo_v1": "fdbe74d2c76db0a7c43d432af70a5839e87442e7",
+        "original_tag_unchanged": true,
+        "other_file_identities_unchanged": true,
+        "download_matches_local": true
+      }
+    },
+    {
+      "repo_id": "widebluesky/wbs-llm-instruct-demo",
+      "model_and_dataset_public": true,
+      "training_dataset_revision": "21213b40998690495308dac1dae09d669846579b",
+      "parquet_revision": "ba430548c8d2bb2a9b3fefdf4c17b216f842da6f",
+      "anonymous_jsonl_and_parquet_access_verified": true,
+      "decoded_records_fields_and_order_equal": true,
+      "configurations": {
+        "instruct": {
+          "train": 8,
+          "validation": 2,
+          "test": 2
+        }
+      },
+      "dataset_card_update": {
+        "before_revision": "21213b40998690495308dac1dae09d669846579b",
+        "revision": "5c4b246d2bbb755d76fb5c32a031295bdf3d38db",
+        "commit_url": "https://huggingface.co/datasets/widebluesky/wbs-llm-instruct-demo/commit/5c4b246d2bbb755d76fb5c32a031295bdf3d38db",
+        "changed_files": [
+          "README.md"
+        ],
+        "original_demo_v1": "21213b40998690495308dac1dae09d669846579b",
+        "original_tag_unchanged": true,
+        "other_file_identities_unchanged": true,
+        "download_matches_local": true
+      },
+      "model_card_update": {
+        "before_revision": "6e1c5b0c5a1b7d7b88256d694534f0b78be05b11",
+        "revision": "2f11231ccd530696ee3b69a01f856aa4fe241eed",
+        "commit_url": "https://huggingface.co/widebluesky/wbs-llm-instruct-demo/commit/2f11231ccd530696ee3b69a01f856aa4fe241eed",
+        "changed_files": [
+          "README.md",
+          "publish_manifest.json"
+        ],
+        "original_demo_v1": "011592e1d331b07c7948272fe8a512adb297cf19",
+        "original_tag_unchanged": true,
+        "other_file_identities_unchanged": true,
+        "download_matches_local": true
+      }
+    },
+    {
+      "repo_id": "widebluesky/wbs-llm-ppo-demo",
+      "model_and_dataset_public": true,
+      "training_dataset_revision": "5b621b1b02f8f097a2036c0aa0f915e4df5b8e31",
+      "parquet_revision": "4707942aca27e2c068c5072f43e7b88247f1d380",
+      "anonymous_jsonl_and_parquet_access_verified": true,
+      "decoded_records_fields_and_order_equal": true,
+      "configurations": {
+        "ppo": {
+          "train": 4,
+          "validation": 2,
+          "test": 2
+        }
+      },
+      "dataset_card_update": {
+        "before_revision": "5b621b1b02f8f097a2036c0aa0f915e4df5b8e31",
+        "revision": "1e88c6831cf3492bf6133c13652fcd0a2f7c413e",
+        "commit_url": "https://huggingface.co/datasets/widebluesky/wbs-llm-ppo-demo/commit/1e88c6831cf3492bf6133c13652fcd0a2f7c413e",
+        "changed_files": [
+          "README.md"
+        ],
+        "original_demo_v1": "5b621b1b02f8f097a2036c0aa0f915e4df5b8e31",
+        "original_tag_unchanged": true,
+        "other_file_identities_unchanged": true,
+        "download_matches_local": true
+      },
+      "model_card_update": {
+        "before_revision": "25beb2018bbd7a493a36ef5a5793c4ca149b2dec",
+        "revision": "74229e952f3001c2b0c810e76b3c0a2fdb152d77",
+        "commit_url": "https://huggingface.co/widebluesky/wbs-llm-ppo-demo/commit/74229e952f3001c2b0c810e76b3c0a2fdb152d77",
+        "changed_files": [
+          "README.md",
+          "publish_manifest.json"
+        ],
+        "original_demo_v1": "25beb2018bbd7a493a36ef5a5793c4ca149b2dec",
+        "original_tag_unchanged": true,
+        "other_file_identities_unchanged": true,
+        "download_matches_local": true
+      }
+    },
+    {
+      "repo_id": "widebluesky/wbs-ranker-demo",
+      "model_and_dataset_public": true,
+      "training_dataset_revision": "356d77b9736aa8185480751a9e849d60cfebb6e5",
+      "parquet_revision": "ca158442d921589c69f563ca70b0ad3088141740",
+      "anonymous_jsonl_and_parquet_access_verified": true,
+      "decoded_records_fields_and_order_equal": true,
+      "configurations": {
+        "queries": {
+          "train": 12,
+          "validation": 3,
+          "test": 3
+        },
+        "corpus": {
+          "corpus": 12
+        },
+        "qrels": {
+          "train": 144,
+          "validation": 36,
+          "test": 36
+        },
+        "ranker_training": {
+          "train": 48
+        },
+        "candidates": {
+          "validation": 36,
+          "test": 36
+        }
+      },
+      "dataset_card_update": {
+        "before_revision": "356d77b9736aa8185480751a9e849d60cfebb6e5",
+        "revision": "2c5571f0bec6499c0562a65f159a4303816c2000",
+        "commit_url": "https://huggingface.co/datasets/widebluesky/wbs-ranker-demo/commit/2c5571f0bec6499c0562a65f159a4303816c2000",
+        "changed_files": [
+          "README.md"
+        ],
+        "original_demo_v1": "356d77b9736aa8185480751a9e849d60cfebb6e5",
+        "original_tag_unchanged": true,
+        "other_file_identities_unchanged": true,
+        "download_matches_local": true
+      },
+      "model_card_update": {
+        "before_revision": "924f656566a95ec93f8f536fe363cb45489b32c9",
+        "revision": "a963fe63570ab4b77c3c1a63659b78783e5c5391",
+        "commit_url": "https://huggingface.co/widebluesky/wbs-ranker-demo/commit/a963fe63570ab4b77c3c1a63659b78783e5c5391",
+        "changed_files": [
+          "README.md",
+          "publish_manifest.json"
+        ],
+        "original_demo_v1": "e23ee6c855bea493e691f31c17130341f598b600",
+        "original_tag_unchanged": true,
+        "other_file_identities_unchanged": true,
+        "download_matches_local": true
+      }
+    },
+    {
+      "repo_id": "widebluesky/wbs-retrieval-demo",
+      "status": "unavailable",
+      "http_status": 404,
+      "note": "Current credentials received HTTP 404; cannot distinguish deletion from restricted access. Local historical card updated; no repository created or changed."
+    }
+  ],
+  "documentation_checks": {
+    "site_tests_passed": 19,
+    "built_html_pages": 52,
+    "validated_local_links_and_assets": 3209,
+    "card_frontmatter_unchanged": true,
+    "python_examples_syntax_valid": true
+  }
+}

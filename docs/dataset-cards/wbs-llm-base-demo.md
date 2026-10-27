@@ -54,15 +54,36 @@ Document groups and normalized duplicate content do not cross splits.
 ```python
 from datasets import load_dataset
 
-dataset = load_dataset("widebluesky/wbs-llm-base-demo", "base", revision="demo-v1", token=True)
+dataset = load_dataset(
+    "widebluesky/wbs-llm-base-demo", "base",
+    revision="de84c42b70656ff5875602b1abf829c8b2c962f9",
+)
 print(dataset)
 ```
 
-These repositories are private. Use your existing Hugging Face login for access;
-do not embed credentials in code or dataset files. Pin the dataset commit SHA for reproducibility.
+As of 2026-10-26, this Dataset is public and can be read without a Hugging Face login.
+For private or gated copies, use your existing login (`token=True` if needed); never
+embed credentials in code. Access policy can change independently of data revisions.
 
 For project-native file loading, download the dataset snapshot and point configuration
 paths at its original `source/` files. The derived subsets are additional loading views.
+
+## Versions and automatic Parquet view
+
+Training examples above pin the original `demo-v1` data commit `de84c42b70656ff5875602b1abf829c8b2c962f9`.
+Documentation on `main` may evolve without changing that tag, source files, splits,
+training fingerprints or corresponding model weights.
+
+Hugging Face automatically maintains a [Parquet browsing/query view](https://huggingface.co/datasets/widebluesky/wbs-llm-base-demo/tree/refs%2Fconvert%2Fparquet)
+on `refs/convert/parquet`. Its converter discussion is a success notification;
+no merge, format migration or retraining is required. Keep using the pinned JSONL
+Dataset configurations, or `source/` files for project-native training.
+
+The conversion ref is maintained by the Hub and can change. If reading its Parquet
+files directly, pin that ref's resolved commit separately and verify the config,
+split and record contents against the training revision. JSONL and Parquet file
+hashes differ by encoding; compare decoded records rather than expecting equal bytes.
+See the [official Parquet documentation](https://huggingface.co/docs/dataset-viewer/parquet).
 
 ## Corresponding trained models
 

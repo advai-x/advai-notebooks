@@ -150,7 +150,8 @@ python -m advai_notebooks.llm.instruct publish \
   --repo-id your-org/your-llm-instruct --dry-run
 ```
 
-Base、Instruct、PPO、GRPO 的 demo 模型和各自 Dataset 已发布到私有仓库，模型卡使用英文并关联固定数据版本。
+Base、Instruct、PPO、GRPO 的 demo 模型各自关联独立 Dataset，模型卡使用英文并固定数据版本。
+它们最初私有发布，截至 2026-10-26 已公开；默认私有的发布参数仍保留。
 PPO/GRPO 的发布包经过本地加载，再从 Hub 固定 SHA 重载验证文件哈希、原生/门面/CLI 推理与测试报告。
 PPO 发布 `value_head.safetensors` 以支持完整模型门面，原生 causal-LM 推理仅使用 actor。
 固定模型与数据提交见 [Dataset 映射](datasets.zh-CN.md) 与 [RL 发布记录](releases/20261008-rl-demo-v1.json)。
@@ -181,3 +182,14 @@ speaker embedding，保留 Base 格式。白名单排除原录音与训练状态
 
 [VAD](vad.zh-CN.md) 同样支持显式推理包发布。原生包包含 `silero_vad.jit`、
 校准后的后处理元数据及上游 MIT 声明，不包含录音、切片 manifest 或训练状态。
+
+## 数据卡与 Hub 转换通知
+
+2026-10-26 已核对七组现用 demo 模型/Dataset 均公开。不要根据历史发布凭据或默认私有参数
+推断当前访问状态。后续数据卡应注明访问检查日期，公开数据不要求登录，私有或 gated 副本按需认证。
+
+加载示例固定到已验证的训练数据 SHA。`refs/convert/parquet` 是 Hub 维护的浏览/查询视图，
+不增加训练阶段；转换成功通知不要求合并、重新发布或重新训练。只修正文档时，仅更新主分支
+README，以及模型发布 manifest 中对应的 README 哈希；保留数据配置、源文件、权重及原标签。
+上传后检查其余文件标识不变。卡片维护不修改仓库可见性，也不重建当前无法访问的历史仓库。
+详见 [Dataset 版本与 Parquet 视图](datasets.zh-CN.md)。

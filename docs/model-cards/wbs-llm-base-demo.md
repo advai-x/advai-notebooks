@@ -125,10 +125,20 @@ from datasets import load_dataset
 
 data = load_dataset(
     "widebluesky/wbs-llm-base-demo", "base",
-    revision="de84c42b70656ff5875602b1abf829c8b2c962f9", token=True,
+    revision="de84c42b70656ff5875602b1abf829c8b2c962f9",
 )
 ```
 
-Access uses the existing Hugging Face login; both model and dataset repositories are private.
+As of 2026-10-26, this model and its associated Dataset are public; no login is
+required. Private or gated copies require appropriate authentication. Visibility
+is independent of the pinned model and data revisions.
 Original project-native data files are available under `source/` in the dataset repository.
 Canonical dataset fingerprint: `26aec5cfd5b21082af1e8f772dfe41f447ca0275f5cc6b8b8b1d98334e791335`.
+
+## Dataset browsing and immutable training versions
+
+The associated Dataset provides a Hub-managed Parquet view on `refs/convert/parquet`
+for browsing and queries. This is separate from the original JSONL training inputs;
+continue using the verified data commit above for reproducible training. Converter
+notifications do not require model retraining. Card maintenance does not change
+model weights, training-data fingerprints or the original `demo-v1` tags.
