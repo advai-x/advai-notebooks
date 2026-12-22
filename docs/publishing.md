@@ -3,7 +3,7 @@
 English | [简体中文](publishing.zh-CN.md)
 
 The lifecycle is data → train/fine-tune → evaluate/select → native export → optional
-publication → revision-pinned inference. All eleven tasks publish to independent
+publication → revision-pinned inference. Model tracks publish to independent
 model repositories with the same publication arguments. Publication is explicit:
 `run` never uploads automatically, and notebook examples default to offline previews.
 
@@ -58,6 +58,10 @@ raw data, training labels, candidates, optimizer/RNG state, logs and `.env` file
 | VLM | Native LLaVA full or LoRA/bundled base, processor/tokenizer/template | `VLMModel.load/chat` |
 | VLA | CLIP encoder/processor, action head, train-only statistics and physical semantics | `VLAModel.load/predict` |
 | VM | Numerical dynamics safetensors, architecture, statistics and state/action semantics | `VMModel.load/predict/rollout` |
+| JEPA | Native video encoder, classification head, class order, temporal/preprocessing policy and pinned source notices | `JEPAModel.load/predict/extract` |
+
+The [JEPA guide](jepa.md#extract-predict-export-and-publish) includes an offline
+publication example. Feature caches and input video/frame files are excluded.
 
 Decision questions, options and rules belong to its inference contract; `tasks.json`
 is published. Generated `README.md` cards include loading examples and tiny-random

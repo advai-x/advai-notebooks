@@ -22,8 +22,9 @@ test('homepage overrides never replace reading pages or error pages', () => {
 });
 
 test('homepage notebook counts describe primary guides, excluding the optional workflow', () => {
-  assert.equal(notebookCount, 12);
-  assert.equal(TRACKS.length, 14);
+  assert.equal(notebookCount, 13);
+  assert.equal(TRACKS.length, 15);
+  assert.equal(familyFor(TRACKS.find((track) => track.extra === 'jepa')), 'multimodal');
   assert.equal(familyFor(TRACKS.find((track) => track.extra === 'vad')), 'speech');
   assert.equal(familyFor(TRACKS.find((track) => track.extra === 'stt')), 'speech');
   assert.equal(familyFor(TRACKS.find((track) => track.extra === 'tts')), 'speech');

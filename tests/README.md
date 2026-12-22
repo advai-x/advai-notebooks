@@ -10,6 +10,18 @@ The multimodal tasks cover data/media leakage guards, normalization, padding/ans
 native export/reload, inference, exact interrupted epoch recovery, offline publication and task isolation.
 GPU and long-running model-quality checks are outside the smoke suite.
 
+JEPA uses the same Transformers 5.18.0 environment:
+
+```bash
+python -m pip install -e '.[jepa,dev,publish]'
+python -m pytest tests/jepa -q
+```
+
+Native tiny V-JEPA 2 / 2.1 tests cover probe/last-block/full gradients, frozen
+parameters, deterministic media sampling, feature caches, exact epoch recovery,
+classifier handoff, export/reload and offline publication. Real pretrained
+checkpoints, GPU memory requirements and downstream quality require separate runs.
+
 Speech uses a separate environment because Qwen3-TTS pins Transformers 4.57.3,
 while the multimodal suite uses 5.18.0:
 

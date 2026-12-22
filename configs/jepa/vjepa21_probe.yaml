@@ -1,0 +1,31 @@
+model:
+  backend: vjepa2_1
+  id: models/jepa/vjepa2_1_vitb_dist_vitG_384.pt
+  # Fill this with the hash of the explicitly downloaded official checkpoint.
+  checkpoint_sha256: null
+  num_frames: 16
+  crop_size: 384
+  classes: [left, right]
+  head: linear
+  head_num_heads: 2
+  max_weight_memory_gb: 0.5
+data:
+  samples: data/local/jepa/clips.jsonl
+  cache_features: true
+  cache_dir: outputs/jepa/feature-cache
+training:
+  mode: probe
+  last_blocks: 1
+  gradient_checkpointing: false
+  epochs: 2
+  batch_size: 1
+  gradient_accumulation: 4
+  learning_rate: 0.001
+  seed: 42
+runtime:
+  device: cuda
+  precision: fp32
+  num_threads: 1
+evaluation:
+  selection_metric: nll
+output_dir: outputs/jepa/vjepa21_probe

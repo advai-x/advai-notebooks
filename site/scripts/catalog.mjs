@@ -27,6 +27,7 @@ export const SOURCE_PAGES = [
   page('guides/vad', 'VAD: voice-activity detection', 'VAD：语音活动检测', 'docs/vad.md', 'docs/vad.zh-CN.md'),
   page('guides/tts', 'TTS: text-to-speech', 'TTS：文字转语音', 'docs/tts.md', 'docs/tts.zh-CN.md'),
   page('guides/vlm', 'VLM: image question answering', 'VLM：图像问答', 'docs/vlm.md', 'docs/vlm.zh-CN.md'),
+  page('guides/jepa', 'JEPA: video probes & fine-tuning', 'JEPA：视频 Probe 与微调', 'docs/jepa.md', 'docs/jepa.zh-CN.md'),
   page('guides/vla', 'VLA: action-training baseline', 'VLA：动作训练基线', 'docs/vla.md', 'docs/vla.zh-CN.md'),
   page('guides/vm', 'VM: World Model', 'VM：World Model', 'docs/vm.md', 'docs/vm.zh-CN.md'),
   page('reference/architecture', 'Architecture & extension boundaries', '架构与扩展边界', 'docs/architecture.md', 'docs/architecture.zh-CN.md'),
@@ -71,6 +72,7 @@ export const README_PAGES = [
 
 // Descriptions and entry points only; detailed guide prose remains in the sources above.
 export const TRACKS = [
+  { name: 'JEPA', guide: 'guides/jepa', extra: 'jepa', config: 'configs/jepa/smoke.yaml', notebook: 'notebooks/jepa/01_probe.ipynb', description: { en: 'Native V-JEPA 2 / 2.1 video probes and last-block/full supervised encoder adaptation.', 'zh-cn': '原生 V-JEPA 2 / 2.1 视频 probe，以及末层/full 监督编码器适配。' } },
   { name: 'Embedding', guide: 'guides/embedding', extra: 'embedding', config: 'configs/embedding/smoke.yaml', notebook: 'notebooks/embedding/01_finetune.ipynb', description: { en: 'Dense text retrieval with MNRL and hard-negative preparation.', 'zh-cn': '使用 MNRL 与困难负例准备进行文本稠密检索训练。' } },
   { name: 'Ranker', guide: 'guides/ranker', extra: 'ranker', config: 'configs/ranker/smoke.yaml', notebook: 'notebooks/ranker/01_finetune.ipynb', description: { en: 'CrossEncoder reranking with pointwise BCE and ranking evaluation.', 'zh-cn': '使用 Pointwise BCE 与排序评估训练 CrossEncoder 重排模型。' } },
   { name: 'Decision', guide: 'guides/decision', extra: 'decision', config: 'configs/decision/smoke.yaml', notebook: 'notebooks/decision/01_finetune.ipynb', description: { en: 'Typed choice, score and yes/no decisions with optional calibration.', 'zh-cn': '训练 choice、score 与 yes/no 类型化决策，并支持可选校准。' } },

@@ -32,6 +32,10 @@ def environment():
         "soundfile",
         "scipy",
         "librosa",
+        "torchvision",
+        "timm",
+        "einops",
+        "av",
     ):
         try:
             packages[name] = importlib.metadata.version(name)

@@ -1,0 +1,30 @@
+model:
+  backend: vjepa2
+  id: facebook/vjepa2-vitl-fpc64-256
+  revision: b3c1679b7c34d3255ef3547f27c7b226aefab26f
+  num_frames: 16
+  crop_size: 256
+  classes: [left, right]
+  head: linear
+  head_num_heads: 2
+  max_weight_memory_gb: 2
+data:
+  samples: data/local/jepa/clips.jsonl
+  cache_features: true
+  cache_dir: outputs/jepa/feature-cache
+training:
+  mode: probe
+  last_blocks: 1
+  gradient_checkpointing: false
+  epochs: 2
+  batch_size: 1
+  gradient_accumulation: 4
+  learning_rate: 0.001
+  seed: 42
+runtime:
+  device: cuda
+  precision: fp32
+  num_threads: 1
+evaluation:
+  selection_metric: nll
+output_dir: outputs/jepa/vjepa2_probe

@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/facebookresearch/vjepa2",
+  "revision": "204698b45b3712590f06245fbfba32d3be539812",
+  "files": {
+    "app/vjepa_2_1/models/vision_transformer.py": "vision_transformer.py",
+    "app/vjepa_2_1/models/utils/modules.py": "modules.py",
+    "app/vjepa_2_1/models/utils/patch_embed.py": "patch_embed.py",
+    "src/masks/utils.py": "masks.py",
+    "src/utils/tensors.py": "tensors.py",
+    "LICENSE": "LICENSE"
+  },
+  "modifications": [
+    "Redirect upstream absolute imports to this private package.",
+    "Import drop_path from timm.layers instead of its deprecated timm.models.layers alias."
+  ],
+  "scope": "Only native encoder mechanics are vendored; no Hub loader, predictor, data or training code."
+}

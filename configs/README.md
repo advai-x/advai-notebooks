@@ -11,3 +11,4 @@ Each task has an offline `smoke.yaml`. Larger model presets are templates: repla
 - [VLM](vlm/README.md): native LLaVA full/LoRA; fixed 7B Hub revision template.
 - [VLA](vla/README.md): CLIP continuous-action head; frozen/full encoder updates.
 - [VM / World Model](vm/README.md): state dynamics and fine-tuning a previous export.
+- [JEPA](jepa/README.md): V-JEPA 2 / 2.1 supervised video probes and encoder adaptation.

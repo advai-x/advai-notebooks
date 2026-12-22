@@ -28,3 +28,10 @@ and offline detection/segmentation tutorials; `--replace` clears saved outputs.
 including router diagnostics, expert LoRA, epoch recovery and native merge checks.
 It refuses existing notebooks unless `--replace` is explicit; re-execute both languages
 with `validate_notebooks.py` after regeneration.
+
+`prepare_jepa_fixtures.py` recreates the small synthetic RGB clips and their labels;
+it refuses to overwrite different media. `build_jepa_notebooks.py` creates paired
+English/Chinese probe and encoder fine-tuning tutorials; `--replace` clears outputs.
+`verify_jepa_vendor.py` compares the vendored V-JEPA 2.1 encoder with the fixed
+upstream commit after the documented import rewrites. Verification needs network
+access; training uses the local source without fetching remote Python.

@@ -2,9 +2,9 @@
 
 English | [简体中文](architecture.zh-CN.md)
 
-This project provides fourteen independent training/inference tracks: Embedding,
+This project provides fifteen independent training/inference tracks: Embedding,
 Ranker, Decision, LLM Base, LLM Instruct, LLM PPO, LLM GRPO, Diffusion, VLM, VLA
-VM, VAD, STT and TTS. Each owns its task-specific configuration, data validation, sampling,
+VM, JEPA, VAD, STT and TTS. Each owns its task-specific configuration, data validation, sampling,
 objective, evaluation, model composition, export and CLI. Applications can deploy
 them separately or explicitly combine their outputs.
 
@@ -38,6 +38,7 @@ flowchart TB
         VLM[VLM: image QA]
         VLA[VLA: continuous action chunks]
         VM[VM: numerical state rollouts]
+        JEPA[JEPA: video classification probes and adaptation]
         VAD[VAD: speech intervals]
         STT[STT: speech to text]
         TTS[TTS: text to speech]
@@ -59,6 +60,8 @@ Objectives, metrics, selection and training assembly remain task-owned.
   adapter targeting and diagnostics; CPT/SFT supervision and Trainer assembly remain task-owned.
 - PPO/GRPO own online RL loops; Diffusion owns its denoising loop.
 - VLM/VLA/VM inject models, data, loss, evaluation and persistence into a neutral epoch executor.
+- JEPA uses that executor for supervised video classification, with native V-JEPA 2
+  and pinned upstream V-JEPA 2.1 encoders; see [JEPA](jepa.md).
 - STT/TTS use the same neutral executor, with independent audio preparation and objectives.
   They use a separate speech environment; see [STT](stt.md) and [TTS](tts.md).
 - VAD uses that executor for decoder-only adaptation, then fits its offline threshold policy
@@ -146,6 +149,7 @@ src/advai_notebooks/
     base/ instruct/ ppo/ grpo/       # Independent task modules
   diffusion/                        # Native pipeline plus task-owned denoising lifecycle
   vlm/ vla/ vm/                     # Independent multimodal/dynamics baselines
+  jepa/                             # Native video probes and supervised encoder adaptation
   vad/ stt/ tts/                    # Independent Silero / Whisper / Qwen3-TTS adaptation
   data_preparation/ workflows/       # Optional composition layer
 notebooks/                          # Tutorials calling the same Python implementation

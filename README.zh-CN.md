@@ -49,6 +49,7 @@ Notebook 以教学和编排为主，调用与 CLI 相同、经过测试的实现
 | LLM GRPO | 无 critic 的语言策略 | 组内 advantage、clipping、reference KL、full/LoRA | [RL 指南](docs/rl.zh-CN.md) · [配置](configs/llm/grpo/) |
 | Diffusion | Latent 文生图模型 | Full UNet、attention LoRA | [Notebook](notebooks/diffusion/01_finetune.zh-CN.ipynb) · [指南](docs/diffusion.zh-CN.md) · [Colab](https://colab.research.google.com/github/advai-x/advai-notebooks/blob/main/notebooks/diffusion/01_finetune.zh-CN.ipynb) |
 | VLM | 原生 LLaVA 单图问答 | 回答区监督 full / 语言 LoRA | [Notebook](notebooks/vlm/01_finetune.zh-CN.ipynb) · [指南](docs/vlm.zh-CN.md) · [Colab](https://colab.research.google.com/github/advai-x/advai-notebooks/blob/main/notebooks/vlm/01_finetune.zh-CN.ipynb) |
+| JEPA | 原生 V-JEPA 2 / 2.1 视频分类 | 冻结 linear/attentive probe，末层/full 监督微调 | [Probe](notebooks/jepa/01_probe.zh-CN.ipynb) · [微调](notebooks/jepa/02_finetune.zh-CN.ipynb) · [指南](docs/jepa.zh-CN.md) · [Colab](https://colab.research.google.com/github/advai-x/advai-notebooks/blob/main/notebooks/jepa/01_probe.zh-CN.ipynb) |
 | VLA | CLIP + 语言 + 状态 → 连续动作 chunk | 行为克隆基线，冻结或更新编码器 | [Notebook](notebooks/vla/01_finetune.zh-CN.ipynb) · [指南](docs/vla.zh-CN.md) · [Colab](https://colab.research.google.com/github/advai-x/advai-notebooks/blob/main/notebooks/vla/01_finetune.zh-CN.ipynb) |
 | VM | 动作条件数值 World Model | Residual dynamics、原生权重微调、递归 rollout | [Notebook](notebooks/vm/01_finetune.zh-CN.ipynb) · [指南](docs/vm.zh-CN.md) · [Colab](https://colab.research.google.com/github/advai-x/advai-notebooks/blob/main/notebooks/vm/01_finetune.zh-CN.ipynb) |
 | STT | 原生 Whisper 语音转文字 / ASR | 全参数监督微调、WER/CER | [Notebook](notebooks/stt/01_finetune.zh-CN.ipynb) · [指南](docs/stt.zh-CN.md) · [Colab](https://colab.research.google.com/github/advai-x/advai-notebooks/blob/main/notebooks/stt/01_finetune.zh-CN.ipynb) |
@@ -56,6 +57,7 @@ Notebook 以教学和编排为主，调用与 CLI 相同、经过测试的实现
 | TTS | Qwen3-TTS Base 文字转语音 | 单说话人全参数微调、非流式生成 | [Notebook](notebooks/tts/01_finetune.zh-CN.ipynb) · [指南](docs/tts.zh-CN.md) · [Colab](https://colab.research.google.com/github/advai-x/advai-notebooks/blob/main/notebooks/tts/01_finetune.zh-CN.ipynb) |
 
 VLM、VLA、VM 与 `llm/` 平级；`vm/` 明确表示 World Model，而非 Vision/Video Model。
+`jepa/` 同样平级，用于视觉表征的下游分类适配，不等于 JEPA 自监督预训练或动作条件世界模型。
 当前后端范围有限：VLM 不实现视频/Qwen-VL，VLA 不加载 OpenVLA checkpoint，VM 不生成视频。
 VLA/VM 是可训练基线，并非已验证的机器人控制或规划能力。
 
@@ -84,7 +86,7 @@ Smoke 使用随机小模型而非预训练 Silero；真实后端仅更新选中 
 ```
 
 将 `embedding` 替换为所选任务的 extra：`ranker`、`decision`、`llm-base`、`llm-instruct`、
-`llm-ppo`、`llm-grpo`、`diffusion`、`vlm`、`vla`、`vm`、`vad`、`stt` 或 `tts`。
+`llm-ppo`、`llm-grpo`、`diffusion`、`vlm`、`vla`、`vm`、`jepa`、`vad`、`stt` 或 `tts`。
 STT/TTS 使用全新语音 runtime，不混装不兼容的任务 extras。
 正式训练的数据与 checkpoint 应放入 Google Drive 等持久化存储；runtime 断开后，
 仅保存在 `/content` 的文件可能丢失。
@@ -150,7 +152,7 @@ python -m advai_notebooks.<task> run --config <config.yaml>
 ```
 
 `<task>` 可为 `embedding`、`ranker`、`decision`、`llm.base`、`llm.instruct`、`llm.ppo`、
-`llm.grpo`、`diffusion`、`vlm`、`vla`、`vm`、`vad`、`stt` 或 `tts`，对应配置在 `configs/` 同名目录。
+`llm.grpo`、`diffusion`、`vlm`、`vla`、`vm`、`jepa`、`vad`、`stt` 或 `tts`，对应配置在 `configs/` 同名目录。
 数据准备与检索组合评估是独立、可选阶段：
 
 ```bash
@@ -170,6 +172,7 @@ advai-notebooks/
 │   ├── embedding/ ranker/ decision/
 │   ├── llm/{base,instruct}/
 │   ├── vlm/ vla/ vm/ diffusion/
+│   ├── jepa/                   # 原生视频 probe 与监督微调
 │   ├── vad/ stt/ tts/           # 语音检测、识别与合成
 │   └── workflows/
 ├── configs/                    # Smoke、真实基座和 LoRA 配置
@@ -193,6 +196,7 @@ advai-notebooks/
 - [原生 MoE CPT/SFT：OLMoE 与 Qwen3-MoE](docs/llm-moe.zh-CN.md)
 - [PPO / GRPO](docs/rl.zh-CN.md)
 - [VLM](docs/vlm.zh-CN.md)、[VLA](docs/vla.zh-CN.md)、[VM / World Model](docs/vm.zh-CN.md)
+- [JEPA / V-JEPA 2 与 2.1](docs/jepa.zh-CN.md)
 - [Diffusion](docs/diffusion.zh-CN.md)
 - [STT / Whisper](docs/stt.zh-CN.md)、[TTS / Qwen3-TTS](docs/tts.zh-CN.md)
 - [VAD / Silero](docs/vad.zh-CN.md)

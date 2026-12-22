@@ -3,7 +3,7 @@
 [English](publishing.md) | 简体中文
 
 完整链路现在为：数据 → 训练/微调 → 评估/选模 → 原生导出 → 可选发布 → 按版本加载推理。
-Embedding、Ranker、Decision、LLM Base、LLM Instruct、LLM PPO、LLM GRPO、Diffusion、VLM、VLA、VM 各自发布到独立 model 仓库，使用相同命令参数。
+各模型任务发布到独立 model 仓库，使用相同命令参数。
 发布是显式动作，`run` 不会自动上传。微调 Notebook 的发布示例默认只做离线预览。
 
 ## 安装和认证
@@ -56,6 +56,9 @@ candidate 文件、优化器/随机状态、运行日志或 `.env`。
 | VLM | 原生 LLaVA full / LoRA 与 bundled base、processor/tokenizer/chat template | `VLMModel.load/chat` |
 | VLA | CLIP encoder/processor、动作 head、train-only 统计量、物理语义 | `VLAModel.load/predict` |
 | VM | 数值 dynamics safetensors、架构、统计量与状态/动作语义 | `VMModel.load/predict/rollout` |
+| JEPA | 原生视频 encoder、分类 head、类别顺序、时序/预处理规则与固定上游来源声明 | `JEPAModel.load/predict/extract` |
+
+[JEPA 指南](jepa.zh-CN.md)提供离线发布示例，发布包不包含特征缓存、输入视频或原始帧。
 
 任务定义中的问题、选项和规则属于 Decision 推理契约，`tasks.json` 会随模型发布。
 生成的 `README.md` 提供模型卡、推理示例及随机 tiny 模型说明；如果导出旁有匹配的运行报告，

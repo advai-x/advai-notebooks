@@ -13,6 +13,8 @@
   原生 MoE 补充教程：[Base CPT](llm/base/02_moe_finetune.zh-CN.ipynb) /
   [Instruct SFT](llm/instruct/02_moe_finetune.zh-CN.ipynb)，含 expert LoRA 与路由诊断。
 - [Diffusion](diffusion/01_finetune.zh-CN.ipynb)：Latent 文生图 full/LoRA。
+- [JEPA](jepa/01_probe.zh-CN.ipynb)：原生 V-JEPA 2 / 2.1 冻结 probe 与缓存；
+  另有保留已训练分类器的[编码器微调](jepa/02_finetune.zh-CN.ipynb)教程。
 - [STT](stt/01_finetune.zh-CN.ipynb)：原生 Whisper、WER/CER、转写与恢复。
 - [VAD](vad/01_finetune.zh-CN.ipynb)：Silero decoder 微调、恢复与仅验证集校准；
   另有[离线检测与切分](vad/02_detect_and_segment.zh-CN.ipynb)教程。
