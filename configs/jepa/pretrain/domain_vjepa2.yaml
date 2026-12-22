@@ -1,0 +1,30 @@
+# Copy to configs/local/, supply unlabeled domain clips, and measure target-GPU fit.
+model:
+  initialization: pretrained
+  id: facebook/vjepa2-vitl-fpc64-256
+  revision: b3c1679b7c34d3255ef3547f27c7b226aefab26f
+  num_frames: 16
+  crop_size: 256
+  max_weight_memory_gb: 3.0
+data:
+  samples: data/local/jepa/pretrain.jsonl
+  candidate_frames: 32
+masking:
+  num_blocks: 4
+  spatial_scale: [0.15, 0.35]
+  temporal_scale: [0.5, 1.0]
+  aspect_ratio: [0.5, 2.0]
+training:
+  epochs: 5
+  batch_size: 1
+  gradient_accumulation: 8
+  learning_rate: 0.00001
+  weight_decay: 0.04
+  ema_start: 0.996
+  ema_end: 1.0
+  gradient_checkpointing: true
+runtime:
+  device: cuda
+  precision: bf16
+  num_threads: 1
+output_dir: outputs/jepa/pretrain/domain-vjepa2

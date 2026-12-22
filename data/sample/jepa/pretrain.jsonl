@@ -1,0 +1,12 @@
+{"id":"clip-00","group_id":"clip-00","split":"train","frames":["frames/clip-00-0.ppm","frames/clip-00-1.ppm","frames/clip-00-2.ppm","frames/clip-00-3.ppm"],"timestamps":[0,0.1,0.2,0.3]}
+{"id":"clip-01","group_id":"clip-01","split":"train","frames":["frames/clip-01-0.ppm","frames/clip-01-1.ppm","frames/clip-01-2.ppm","frames/clip-01-3.ppm"],"timestamps":[0,0.1,0.2,0.3]}
+{"id":"clip-02","group_id":"clip-02","split":"train","frames":["frames/clip-02-0.ppm","frames/clip-02-1.ppm","frames/clip-02-2.ppm","frames/clip-02-3.ppm"],"timestamps":[0,0.1,0.2,0.3]}
+{"id":"clip-03","group_id":"clip-03","split":"train","frames":["frames/clip-03-0.ppm","frames/clip-03-1.ppm","frames/clip-03-2.ppm","frames/clip-03-3.ppm"],"timestamps":[0,0.1,0.2,0.3]}
+{"id":"clip-04","group_id":"clip-04","split":"train","frames":["frames/clip-04-0.ppm","frames/clip-04-1.ppm","frames/clip-04-2.ppm","frames/clip-04-3.ppm"],"timestamps":[0,0.1,0.2,0.3]}
+{"id":"clip-05","group_id":"clip-05","split":"train","frames":["frames/clip-05-0.ppm","frames/clip-05-1.ppm","frames/clip-05-2.ppm","frames/clip-05-3.ppm"],"timestamps":[0,0.1,0.2,0.3]}
+{"id":"clip-06","group_id":"clip-06","split":"train","frames":["frames/clip-06-0.ppm","frames/clip-06-1.ppm","frames/clip-06-2.ppm","frames/clip-06-3.ppm"],"timestamps":[0,0.1,0.2,0.3]}
+{"id":"clip-07","group_id":"clip-07","split":"train","frames":["frames/clip-07-0.ppm","frames/clip-07-1.ppm","frames/clip-07-2.ppm","frames/clip-07-3.ppm"],"timestamps":[0,0.1,0.2,0.3]}
+{"id":"clip-08","group_id":"clip-08","split":"validation","frames":["frames/clip-08-0.ppm","frames/clip-08-1.ppm","frames/clip-08-2.ppm","frames/clip-08-3.ppm"],"timestamps":[0,0.1,0.2,0.3]}
+{"id":"clip-09","group_id":"clip-09","split":"validation","frames":["frames/clip-09-0.ppm","frames/clip-09-1.ppm","frames/clip-09-2.ppm","frames/clip-09-3.ppm"],"timestamps":[0,0.1,0.2,0.3]}
+{"id":"clip-10","group_id":"clip-10","split":"test","frames":["frames/clip-10-0.ppm","frames/clip-10-1.ppm","frames/clip-10-2.ppm","frames/clip-10-3.ppm"],"timestamps":[0,0.1,0.2,0.3]}
+{"id":"clip-11","group_id":"clip-11","split":"test","frames":["frames/clip-11-0.ppm","frames/clip-11-1.ppm","frames/clip-11-2.ppm","frames/clip-11-3.ppm"],"timestamps":[0,0.1,0.2,0.3]}

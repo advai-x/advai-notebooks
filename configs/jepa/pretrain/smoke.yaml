@@ -1,0 +1,34 @@
+model:
+  initialization: scratch
+  num_frames: 4
+  crop_size: 16
+  max_weight_memory_gb: 0.05
+data:
+  samples: data/sample/jepa/pretrain.jsonl
+  candidate_frames: 4
+masking:
+  num_blocks: 2
+  spatial_scale: [0.25, 0.5]
+  temporal_scale: [0.5, 1.0]
+  aspect_ratio: [0.5, 2.0]
+augmentation:
+  crop_scale: [0.6, 1.0]
+  horizontal_flip: 0.5
+training:
+  epochs: 2
+  batch_size: 2
+  gradient_accumulation: 2
+  learning_rate: 0.001
+  weight_decay: 0.01
+  warmup_steps: 1
+  min_lr_ratio: 0.1
+  ema_start: 0.9
+  ema_end: 0.99
+  seed: 42
+runtime:
+  device: cpu
+  precision: fp32
+  num_threads: 1
+evaluation:
+  mask_seed: 1729
+output_dir: outputs/jepa/pretrain/smoke

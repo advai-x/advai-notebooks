@@ -62,6 +62,8 @@ Objectives, metrics, selection and training assembly remain task-owned.
 - VLM/VLA/VM inject models, data, loss, evaluation and persistence into a neutral epoch executor.
 - JEPA uses that executor for supervised video classification, with native V-JEPA 2
   and pinned upstream V-JEPA 2.1 encoders; see [JEPA](jepa.md).
+  Its separate `jepa/pretrain/` module owns the V-JEPA 2 masked latent objective,
+  EMA updates, schedules and recovery; see [SSL pretraining](jepa-pretrain.md).
 - STT/TTS use the same neutral executor, with independent audio preparation and objectives.
   They use a separate speech environment; see [STT](stt.md) and [TTS](tts.md).
 - VAD uses that executor for decoder-only adaptation, then fits its offline threshold policy

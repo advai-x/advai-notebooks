@@ -1,0 +1,23 @@
+# Run smoke.yaml first. This initializes all three networks in a NEW experiment.
+model:
+  initialization: pretrained
+  id: outputs/jepa/pretrain/smoke/pretrain_export
+  num_frames: 4
+  crop_size: 16
+  max_weight_memory_gb: 0.05
+data:
+  samples: data/sample/jepa/pretrain.jsonl
+  candidate_frames: 4
+training:
+  epochs: 2
+  batch_size: 2
+  gradient_accumulation: 2
+  learning_rate: 0.0001
+  gradient_checkpointing: true
+  ema_start: 0.9
+  ema_end: 0.99
+runtime:
+  device: cpu
+  precision: fp32
+  num_threads: 1
+output_dir: outputs/jepa/pretrain/continue-smoke

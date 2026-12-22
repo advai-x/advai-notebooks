@@ -23,6 +23,8 @@ Embedding、Ranker、Decision、LLM Base、LLM Instruct、LLM PPO、LLM GRPO、D
 
 JEPA 复用中立 epoch 执行器完成视频分类，使用原生 V-JEPA 2 或固定上游版本的 V-JEPA 2.1
 编码器，支持冻结 probe、末层与 full 监督微调；范围与实现见 [JEPA](jepa.zh-CN.md)。
+独立 `jepa/pretrain/` 模块维护 V-JEPA 2 遮挡潜表示目标、EMA 更新、调度与恢复，
+详见[自监督预训练](jepa-pretrain.zh-CN.md)。
 
 STT/TTS 复用中立 epoch 执行器，但独立维护音频准备、模型适配、损失和评估。
 `common/audio.py` 仅提供 PCM 校验、重采样及指纹。语音使用独立依赖环境，

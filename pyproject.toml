@@ -33,6 +33,7 @@ dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
 
 [project.scripts]
 advai-jepa = "advai_notebooks.jepa.cli:main"
+advai-jepa-pretrain = "advai_notebooks.jepa.pretrain.cli:main"
 advai-vad = "advai_notebooks.vad.cli:main"
 advai-stt = "advai_notebooks.stt.cli:main"
 advai-tts = "advai_notebooks.tts.cli:main"

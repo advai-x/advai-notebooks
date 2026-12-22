@@ -1,0 +1,37 @@
+# An educational small native architecture; not an official pretrained checkpoint.
+model:
+  initialization: scratch
+  num_frames: 16
+  crop_size: 112
+  patch_size: 16
+  hidden_size: 192
+  num_hidden_layers: 12
+  num_attention_heads: 3
+  pred_hidden_size: 128
+  pred_num_hidden_layers: 4
+  pred_num_attention_heads: 4
+  mlp_ratio: 4.0
+  max_weight_memory_gb: 0.3
+data:
+  samples: data/local/jepa/pretrain.jsonl
+  candidate_frames: 32
+masking:
+  num_blocks: 4
+  spatial_scale: [0.15, 0.35]
+  temporal_scale: [0.5, 1.0]
+  aspect_ratio: [0.5, 2.0]
+training:
+  epochs: 10
+  batch_size: 1
+  gradient_accumulation: 8
+  learning_rate: 0.0001
+  weight_decay: 0.04
+  warmup_steps: 0
+  ema_start: 0.996
+  ema_end: 1.0
+  gradient_checkpointing: true
+runtime:
+  device: cuda
+  precision: bf16
+  num_threads: 1
+output_dir: outputs/jepa/pretrain/scratch-small

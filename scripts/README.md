@@ -35,3 +35,8 @@ English/Chinese probe and encoder fine-tuning tutorials; `--replace` clears outp
 `verify_jepa_vendor.py` compares the vendored V-JEPA 2.1 encoder with the fixed
 upstream commit after the documented import rewrites. Verification needs network
 access; training uses the local source without fetching remote Python.
+
+`build_jepa_pretrain_notebooks.py` scaffolds the paired V-JEPA 2 SSL tutorials,
+including hidden-pixel isolation, epoch recovery, domain initialization, diagnostics
+and an actual EMA-encoder-to-probe handoff. `--replace` clears saved outputs; execute
+both languages with `validate_notebooks.py` after regenerating.

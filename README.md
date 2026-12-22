@@ -52,7 +52,7 @@ Google Colab, then move the same configuration to a local machine or GPU environ
 | LLM GRPO | Language-model policy without a critic | Group-relative advantages, clipping, reference KL, full/LoRA | [RL guide](docs/rl.md) · [Configs](configs/llm/grpo/) |
 | Diffusion | Latent text-to-image model | Full UNet fine-tuning, attention LoRA | [Notebook](notebooks/diffusion/01_finetune.ipynb) · [Guide](docs/diffusion.md) · [Open in Colab](https://colab.research.google.com/github/advai-x/advai-notebooks/blob/main/notebooks/diffusion/01_finetune.ipynb) |
 | VLM | Native LLaVA single-image question answering | Answer-only full / language LoRA fine-tuning | [Notebook](notebooks/vlm/01_finetune.ipynb) · [Guide](docs/vlm.md) · [Open in Colab](https://colab.research.google.com/github/advai-x/advai-notebooks/blob/main/notebooks/vlm/01_finetune.ipynb) |
-| JEPA | Native V-JEPA 2 / 2.1 video classification | Frozen linear/attentive probes, last-block/full supervised fine-tuning | [Probe](notebooks/jepa/01_probe.ipynb) · [Fine-tuning](notebooks/jepa/02_finetune.ipynb) · [Guide](docs/jepa.md) · [Open in Colab](https://colab.research.google.com/github/advai-x/advai-notebooks/blob/main/notebooks/jepa/01_probe.ipynb) |
+| JEPA | Native video encoders and clip classifiers | V-JEPA 2 SSL pretraining; V-JEPA 2 / 2.1 probes and supervised fine-tuning | [Pretraining](notebooks/jepa/03_pretrain.ipynb) · [Probe](notebooks/jepa/01_probe.ipynb) · [Fine-tuning](notebooks/jepa/02_finetune.ipynb) · [Guide](docs/jepa.md) · [Open in Colab](https://colab.research.google.com/github/advai-x/advai-notebooks/blob/main/notebooks/jepa/01_probe.ipynb) |
 | VLA | CLIP + language + state → continuous action chunks | Behavior-cloning baseline; frozen or full encoder updates | [Notebook](notebooks/vla/01_finetune.ipynb) · [Guide](docs/vla.md) · [Open in Colab](https://colab.research.google.com/github/advai-x/advai-notebooks/blob/main/notebooks/vla/01_finetune.ipynb) |
 | VM | Action-conditioned numerical World Model | Residual dynamics, native checkpoint fine-tuning, recursive rollouts | [Notebook](notebooks/vm/01_finetune.ipynb) · [Guide](docs/vm.md) · [Open in Colab](https://colab.research.google.com/github/advai-x/advai-notebooks/blob/main/notebooks/vm/01_finetune.ipynb) |
 | STT | Speech-to-text / ASR with native Whisper | Full supervised fine-tuning, WER/CER | [Notebook](notebooks/stt/01_finetune.ipynb) · [Guide](docs/stt.md) · [Open in Colab](https://colab.research.google.com/github/advai-x/advai-notebooks/blob/main/notebooks/stt/01_finetune.ipynb) |
@@ -61,8 +61,9 @@ Google Colab, then move the same configuration to a local machine or GPU environ
 
 VLM, VLA and VM are independent model families alongside `llm/`. In this repository,
 `vm/` means **World Model**, rather than a vision-only or video-only model.
-`jepa/` is a separate downstream visual-representation track; its classification
-loss is not JEPA self-supervised pretraining or action-conditioned world modeling.
+`jepa/` includes separate [V-JEPA 2 self-supervised pretraining](docs/jepa-pretrain.md)
+and V-JEPA 2 / 2.1 downstream classification workflows. Encoder exports connect
+pretraining to probes and supervised fine-tuning.
 These first backends have narrow, explicit scope: VLM does not implement video/Qwen-VL,
 VLA does not load OpenVLA checkpoints, and VM does not generate video. VLA/VM are
 trainable baselines, not demonstrated robotics or planning capabilities.
@@ -201,6 +202,7 @@ python -m advai_notebooks.vlm run         --config configs/vlm/smoke.yaml
 python -m advai_notebooks.vla run         --config configs/vla/smoke.yaml
 python -m advai_notebooks.vm run          --config configs/vm/smoke.yaml
 python -m advai_notebooks.jepa run        --config configs/jepa/smoke.yaml
+python -m advai_notebooks.jepa.pretrain run --config configs/jepa/pretrain/smoke.yaml
 python -m advai_notebooks.stt run         --config configs/stt/smoke.yaml
 python -m advai_notebooks.vad run         --config configs/vad/smoke.yaml
 python -m advai_notebooks.tts run         --config configs/tts/smoke.yaml
@@ -275,6 +277,7 @@ the source of truth for guide content.
 - [PPO and GRPO guide](docs/rl.md)
 - [VLM fine-tuning guide](docs/vlm.md)
 - [JEPA / V-JEPA 2 and 2.1 guide](docs/jepa.md)
+- [V-JEPA 2 self-supervised pretraining and domain continuation](docs/jepa-pretrain.md)
 - [VLA action-training guide](docs/vla.md)
 - [VM / World Model guide](docs/vm.md)
 - [Diffusion guide](docs/diffusion.md)

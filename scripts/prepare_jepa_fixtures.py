@@ -38,6 +38,13 @@ def prepare(root=ROOT):
             }
         )
     files["clips.jsonl"] = "\n".join(json.dumps(row, separators=(",", ":")) for row in rows) + "\n"
+    files["pretrain.jsonl"] = (
+        "\n".join(
+            json.dumps({k: v for k, v in row.items() if k != "label"}, separators=(",", ":"))
+            for row in rows
+        )
+        + "\n"
+    )
     for name, content in files.items():
         path = destination / name
         if path.exists() and path.read_text() != content:
@@ -45,7 +52,9 @@ def prepare(root=ROOT):
         if not path.exists():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content)
-    print(f"Verified {len(rows)} synthetic clips and {len(files) - 1} frames; not natural video.")
+    print(
+        f"Verified {len(rows)} synthetic clips, labeled/unlabeled records and {len(files) - 2} frames; not natural video."
+    )
 
 
 if __name__ == "__main__":

@@ -5,9 +5,11 @@ English | [简体中文](jepa.zh-CN.md)
 This independent track adapts native V-JEPA video encoders to **single-label clip
 classification**. It includes frozen linear/attentive probes, last-block and full
 video-encoder adaptation, deterministic feature extraction, epoch recovery and
-inference exports. It does **not** implement JEPA self-supervised pretraining,
-masked-latent prediction training, action-conditioned world modeling, video generation
-or robot planning. Those are different objectives, not configuration aliases.
+inference exports. For the separate V-JEPA 2 masked-latent objective, follow the
+[self-supervised pretraining guide](jepa-pretrain.md) and
+[pretraining notebook](../notebooks/jepa/03_pretrain.ipynb). The supervised commands
+on this page do not perform self-supervised pretraining. Action-conditioned world
+modeling, video generation and robot planning remain outside these workflows.
 
 Start with [the probe notebook](../notebooks/jepa/01_probe.ipynb), then
 [the fine-tuning notebook](../notebooks/jepa/02_finetune.ipynb). Both have Chinese

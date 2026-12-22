@@ -215,6 +215,7 @@ data/**
 !data/sample/diffusion/images/orange.ppm
 !data/sample/diffusion/images/cyan.ppm
 !data/sample/diffusion/images/pink.ppm
+!data/sample/jepa/pretrain.jsonl
 outputs/**
 !outputs/**/
 !outputs/README.md

@@ -10,5 +10,8 @@ selects the learned-query alternative. Feature caches are valid only for probes.
 official distilled ViT-B `.pt` checkpoint and its SHA256. Fill
 `model.checkpoint_sha256` before use. Copy templates into ignored `configs/local/`,
 replace classes/data/output paths and use `--root .`. Real presets are not measured
-GPU/Colab training results. The first release is supervised, single-device fp32;
-there is no SSL pretraining, LoRA, AMP, quantization or action-conditioned planning.
+GPU/Colab training results. These supervised presets use single-device fp32;
+LoRA, quantization and action-conditioned planning are not implemented.
+
+[pretrain/](pretrain/README.md) provides a separate V-JEPA 2 self-supervised objective,
+with scratch/domain presets, an EMA teacher, single-device fp32 and CUDA bf16 templates.

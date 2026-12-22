@@ -4,8 +4,9 @@
 
 本独立路径将原生 V-JEPA 视频编码器适配为**单标签 clip 分类器**，提供冻结 encoder 的
 linear/attentive probe、末层与全参数视频编码器微调、特征缓存、epoch 恢复和推理导出。
-不包含 JEPA 自监督预训练、遮挡潜表示预测训练、动作条件世界模型、视频生成或机器人规划。
-这些是不同目标，不是切换配置即可获得的能力。
+独立的 V-JEPA 2 遮挡潜表示训练见[自监督预训练指南](jepa-pretrain.zh-CN.md)与
+[预训练 Notebook](../notebooks/jepa/03_pretrain.zh-CN.ipynb)。本页监督命令不执行自监督预训练；
+动作条件世界模型、视频生成和机器人规划仍不在这些流程范围内。
 
 先运行 [Probe Notebook](../notebooks/jepa/01_probe.zh-CN.ipynb)，再运行
 [微调 Notebook](../notebooks/jepa/02_finetune.zh-CN.ipynb)。两者均有英文版，默认离线合成输入，
